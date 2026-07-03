@@ -1,0 +1,68 @@
+<section class="page-header">
+  <div class="page-header__container">
+    <h1>Contacto</h1>
+    <p>
+      Estamos aquí para ayudarte. Contáctanos por cualquiera de nuestros canales o visítanos en nuestras instalaciones.
+    </p>
+  </div>
+</section>
+
+<section class="contacto">
+  <div class="contacto__container">
+    <div class="contacto__grid">
+      <div class="contacto__info">
+        <div class="contacto__card">
+          <h3>📍 Dirección</h3>
+          <p>{{ datosContacto.direccion }}</p>
+        </div>
+
+        <div class="contacto__card">
+          <h3>📞 Teléfono</h3>
+          <p>
+            <a href="tel:{{ datosContacto.telefono }}">{{ datosContacto.telefono }}</a>
+          </p>
+        </div>
+
+        <div class="contacto__card">
+          <h3>📧 Correo Electrónico</h3>
+          <p>
+            <a href="mailto:{{ datosContacto.email }}">{{ datosContacto.email }}</a>
+          </p>
+        </div>
+
+        <div class="contacto__card">
+          <h3>🕐 Horarios de Atención</h3>
+          <ul class="contacto__horarios">
+            <li *ngFor="let horario of datosContacto.horarios">
+              <span class="contacto__dia">{{ horario.dia }}:</span>
+              <span>{{ horario.horario }}</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="contacto__card">
+          <h3>🌐 Redes Sociales</h3>
+          <div class="contacto__redes">
+            <a *ngFor="let red of datosContacto.redesSociales" [href]="red.url" target="_blank" rel="noopener" class="contacto__red-link">
+              {{ red.nombre }}
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="contacto__mapa">
+        <div class="mapa-container">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3784.686798654873!2d-69.931789!3d18.473495!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8eaf89f1107d5ab1%3A0x8f6b7c5e0c5b0b0!2sSanto%20Domingo!5e0!3m2!1ses!2sdo!4v1"
+            width="100%"
+            height="100%"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy"
+            title="Ubicación de la Clínica Médica"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

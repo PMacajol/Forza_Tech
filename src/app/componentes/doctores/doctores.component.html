@@ -1,0 +1,31 @@
+<section class="page-header">
+  <div class="page-header__container">
+    <h1>Nuestros Doctores</h1>
+    <p>
+      Conoce a nuestro equipo de profesionales de la salud altamente calificados y comprometidos con tu bienestar.
+    </p>
+  </div>
+</section>
+
+<section class="doctores">
+  <div class="doctores__container">
+    <div class="doctores__grid">
+      <app-card *ngFor="let doctor of doctores" variant="elevated">
+        <div class="doctor-card">
+          <div class="doctor-card__foto">
+            <img [src]="doctor.foto" [alt]="doctor.nombre + ' ' + doctor.apellido" />
+          </div>
+          <div class="doctor-card__info">
+            <h3 class="doctor-card__nombre">{{ doctor.nombre }} {{ doctor.apellido }}</h3>
+            <span class="doctor-card__especialidad">{{ doctor.especialidad }}</span>
+            <p class="doctor-card__bio">{{ doctor.bio }}</p>
+            <div class="doctor-card__contacto">
+              <span>📧 {{ doctor.email }}</span>
+              <span>📞 {{ doctor.telefono }}</span>
+            </div>
+          </div>
+        </div>
+      </app-card>
+    </div>
+  </div>
+</section>

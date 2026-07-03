@@ -1,0 +1,74 @@
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero__overlay"></div>
+  <div class="hero__content">
+    <h1 class="hero__title">Tu salud, nuestra prioridad</h1>
+    <p class="hero__subtitle">
+      Atención médica de calidad con profesionales comprometidos en brindarte el mejor cuidado para ti y tu familia.
+    </p>
+    <div class="hero__actions">
+      <a routerLink="/agendar-cita">
+        <app-button variant="primary" size="lg">Agendar Cita</app-button>
+      </a>
+      <a routerLink="/servicios">
+        <app-button variant="outline" size="lg">Nuestros Servicios</app-button>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Welcome Section -->
+<section class="welcome">
+  <div class="welcome__container">
+    <div class="welcome__text">
+      <h2 class="welcome__title">Bienvenidos a Clínica Médica</h2>
+      <p class="welcome__description">
+        Desde 2005, hemos brindado atención médica integral a la comunidad. Contamos con un equipo de profesionales altamente calificados y tecnología de punta para garantizar el mejor diagnóstico y tratamiento.
+      </p>
+      <p class="welcome__description">
+        Nuestra filosofía se basa en la atención personalizada, la ética profesional y el compromiso con la salud de nuestros pacientes.
+      </p>
+      <a routerLink="/sobre-nosotros">
+        <app-button variant="outline">Conocer Más</app-button>
+      </a>
+    </div>
+    <div class="welcome__image">
+      <img src="https://placehold.co/600x400/2c3e50/white?text=Clínica+Médica" alt="Clínica Médica" />
+    </div>
+  </div>
+</section>
+
+<!-- Especialidades Section -->
+<section class="especialidades">
+  <div class="especialidades__container">
+    <div class="section-header">
+      <h2>Especialidades Destacadas</h2>
+      <p>Ofrecemos una amplia gama de especialidades médicas para cubrir todas tus necesidades de salud.</p>
+    </div>
+    <div class="especialidades__grid">
+      <app-card *ngFor="let servicio of serviciosDestacados" variant="elevated">
+        <div class="especialidad-card">
+          <span class="especialidad-card__icon">{{ servicio.icono }}</span>
+          <h3 class="especialidad-card__title">{{ servicio.nombre }}</h3>
+          <p class="especialidad-card__desc">{{ servicio.descripcion }}</p>
+        </div>
+      </app-card>
+    </div>
+    <div class="especialidades__cta">
+      <a routerLink="/servicios">
+        <app-button variant="primary">Ver Todos los Servicios</app-button>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+  <div class="cta-section__container">
+    <h2>¿Listo para agendar tu cita?</h2>
+    <p>No esperes más. Tu salud es lo más importante. Contáctanos hoy y agenda una consulta con nuestros especialistas.</p>
+    <a routerLink="/agendar-cita">
+      <app-button variant="primary" size="lg">Agendar Cita Ahora</app-button>
+    </a>
+  </div>
+</section>

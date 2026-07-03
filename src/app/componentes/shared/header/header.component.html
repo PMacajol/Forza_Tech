@@ -1,0 +1,43 @@
+<header class="header" [ngClass]="{ 'header-scrolled': scrolled }">
+  <div class="header__container">
+    <a class="header__logo" routerLink="/" (click)="cerrarMenu()">
+      <span class="header__logo-icon">🏥</span>
+      <span class="header__logo-text">Clínica Médica</span>
+    </a>
+
+    <button class="header__hamburger" (click)="toggleMenu()" [attr.aria-expanded]="menuAbierto" aria-label="Menú de navegación">
+      <span class="header__hamburger-line" [ngClass]="{ 'open': menuAbierto }"></span>
+      <span class="header__hamburger-line" [ngClass]="{ 'open': menuAbierto }"></span>
+      <span class="header__hamburger-line" [ngClass]="{ 'open': menuAbierto }"></span>
+    </button>
+
+    <nav class="header__nav" [ngClass]="{ 'header__nav--open': menuAbierto }">
+      <ul class="header__menu">
+        <li class="header__menu-item">
+          <a class="header__menu-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="cerrarMenu()">Inicio</a>
+        </li>
+        <li class="header__menu-item">
+          <a class="header__menu-link" routerLink="/sobre-nosotros" routerLinkActive="active" (click)="cerrarMenu()">Sobre Nosotros</a>
+        </li>
+        <li class="header__menu-item">
+          <a class="header__menu-link" routerLink="/servicios" routerLinkActive="active" (click)="cerrarMenu()">Servicios</a>
+        </li>
+        <li class="header__menu-item">
+          <a class="header__menu-link" routerLink="/doctores" routerLinkActive="active" (click)="cerrarMenu()">Doctores</a>
+        </li>
+        <li class="header__menu-item">
+          <a class="header__menu-link" routerLink="/contacto" routerLinkActive="active" (click)="cerrarMenu()">Contacto</a>
+        </li>
+      </ul>
+      <a routerLink="/agendar-cita" class="header__cta-mobile" (click)="cerrarMenu()">
+        <app-button variant="primary" size="sm">Agendar Cita</app-button>
+      </a>
+    </nav>
+
+    <div class="header__cta">
+      <a routerLink="/agendar-cita">
+        <app-button variant="primary" size="sm">Agendar Cita</app-button>
+      </a>
+    </div>
+  </div>
+</header>

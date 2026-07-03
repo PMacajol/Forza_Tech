@@ -1,0 +1,25 @@
+<section class="page-header">
+  <div class="page-header__container">
+    <h1>Nuestros Servicios</h1>
+    <p>
+      Ofrecemos una amplia gama de servicios médicos diseñados para cubrir todas tus necesidades de salud.
+    </p>
+  </div>
+</section>
+
+<section class="servicios">
+  <div class="servicios__container">
+    <div class="servicios__grid">
+      <app-card *ngFor="let servicio of servicios" variant="elevated">
+        <div class="servicio-card">
+          <div class="servicio-card__icon-wrapper">
+            <span class="servicio-card__icon">{{ servicio.icono }}</span>
+          </div>
+          <h3 class="servicio-card__title">{{ servicio.nombre }}</h3>
+          <span class="servicio-card__categoria">{{ servicio.categoria }}</span>
+          <p class="servicio-card__desc">{{ servicio.descripcion }}</p>
+        </div>
+      </app-card>
+    </div>
+  </div>
+</section>

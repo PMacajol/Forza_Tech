@@ -1,0 +1,144 @@
+<section class="page-header">
+  <div class="page-header__container">
+    <h1>Agendar Cita</h1>
+    <p>
+      Completa el formulario para agendar una consulta con nuestros especialistas. Te confirmaremos la cita a la brevedad.
+    </p>
+  </div>
+</section>
+
+<section class="form-section">
+  <div class="form-section__container">
+    <!-- Confirmación de cita agendada -->
+    <div class="confirmacion" *ngIf="citaConfirmada">
+      <div class="confirmacion__icon">✅</div>
+      <h2>¡Cita Agendada Exitosamente!</h2>
+      <div class="confirmacion__detalles">
+        <p><strong>Paciente:</strong> {{ citaConfirmada.nombre }}</p>
+        <p><strong>Especialidad:</strong> {{ citaConfirmada.especialidad }}</p>
+        <p><strong>Fecha:</strong> {{ citaConfirmada.fecha }}</p>
+        <p><strong>Hora:</strong> {{ citaConfirmada.hora }}</p>
+      </div>
+      <p class="confirmacion__mensaje">
+        Hemos recibido tu solicitud. Te contactaremos pronto para confirmar tu cita.
+      </p>
+      <app-button variant="primary" (clicked)="reiniciarFormulario()">Agendar Otra Cita</app-button>
+    </div>
+
+    <!-- Formulario de cita -->
+    <form class="cita-form" [formGroup]="citaForm" (ngSubmit)="onSubmit()" *ngIf="!citaConfirmada" novalidate>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="nombre" class="form-label">Nombre Completo *</label>
+          <input
+            id="nombre"
+            type="text"
+            class="form-control"
+            [class.is-invalid]="enviado && f['nombre'].errors"
+            formControlName="nombre"
+            placeholder="Tu nombre completo"
+          />
+          <div class="form-error" *ngIf="enviado && f['nombre'].errors">
+            <span *ngIf="f['nombre'].errors?.['required']">El nombre es obligatorio.</span>
+            <span *ngIf="f['nombre'].errors?.['minlength']">El nombre debe tener al menos 3 caracteres.</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="correo" class="form-label">Correo Electrónico *</label>
+          <input
+            id="correo"
+            type="email"
+            class="form-control"
+            [class.is-invalid]="enviado && f['correo'].errors"
+            formControlName="correo"
+            placeholder="correo@ejemplo.com"
+          />
+          <div class="form-error" *ngIf="enviado && f['correo'].errors">
+            <span *ngIf="f['correo'].errors?.['required']">El correo es obligatorio.</span>
+            <span *ngIf="f['correo'].errors?.['email']">Ingresa un correo válido.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="telefono" class="form-label">Teléfono *</label>
+          <input
+            id="telefono"
+            type="tel"
+            class="form-control"
+            [class.is-invalid]="enviado && f['telefono'].errors"
+            formControlName="telefono"
+            placeholder="+1 (809) 555-0000"
+          />
+          <div class="form-error" *ngIf="enviado && f['telefono'].errors">
+            <span *ngIf="f['telefono'].errors?.['required']">El teléfono es obligatorio.</span>
+            <span *ngIf="f['telefono'].errors?.['pattern']">Ingresa un número de teléfono válido.</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="especialidad" class="form-label">Especialidad *</label>
+          <select
+            id="especialidad"
+            class="form-control"
+            [class.is-invalid]="enviado && f['especialidad'].errors"
+            formControlName="especialidad"
+          >
+            <option value="">Selecciona una especialidad</option>
+            <option *ngFor="let esp of especialidades" [value]="esp">{{ esp }}</option>
+          </select>
+          <div class="form-error" *ngIf="enviado && f['especialidad'].errors">
+            <span>Selecciona una especialidad.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="fecha" class="form-label">Fecha *</label>
+          <input
+            id="fecha"
+            type="date"
+            class="form-control"
+            [class.is-invalid]="enviado && f['fecha'].errors"
+            formControlName="fecha"
+          />
+          <div class="form-error" *ngIf="enviado && f['fecha'].errors">
+            <span>La fecha es obligatoria.</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="hora" class="form-label">Hora *</label>
+          <input
+            id="hora"
+            type="time"
+            class="form-control"
+            [class.is-invalid]="enviado && f['hora'].errors"
+            formControlName="hora"
+          />
+          <div class="form-error" *ngIf="enviado && f['hora'].errors">
+            <span>La hora es obligatoria.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="mensaje" class="form-label">Mensaje (opcional)</label>
+        <textarea
+          id="mensaje"
+          class="form-control"
+          formControlName="mensaje"
+          rows="4"
+          placeholder="Cuéntanos cualquier detalle adicional sobre tu consulta..."
+        ></textarea>
+      </div>
+
+      <div class="form-actions">
+        <app-button variant="primary" size="lg" type="submit">Agendar Cita</app-button>
+      </div>
+    </form>
+  </div>
+</section>

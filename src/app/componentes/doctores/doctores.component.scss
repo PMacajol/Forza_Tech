@@ -1,0 +1,110 @@
+.page-header {
+  background: linear-gradient(135deg, #27ae60, #1e8449);
+  color: #fff;
+  padding: 8rem 1.5rem 4rem;
+  text-align: center;
+
+  &__container {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin: 0 0 1rem;
+  }
+
+  p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    line-height: 1.6;
+    margin: 0;
+  }
+}
+
+.doctores {
+  padding: 5rem 1.5rem;
+
+  &__container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+
+    @media (max-width: 768px) {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+.doctor-card {
+  display: flex;
+  gap: 1.5rem;
+
+  @media (max-width: 576px) {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  &__foto {
+    flex-shrink: 0;
+
+    img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--color-primary, #2c3e50);
+
+      @media (max-width: 576px) {
+        margin: 0 auto;
+      }
+    }
+  }
+
+  &__info {
+    flex: 1;
+  }
+
+  &__nombre {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--color-primary, #2c3e50);
+    margin: 0 0 0.35rem;
+  }
+
+  &__especialidad {
+    display: inline-block;
+    background: rgba(39, 174, 96, 0.12);
+    color: #1e8449;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    margin-bottom: 0.75rem;
+  }
+
+  &__bio {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--color-text, #555);
+    margin: 0 0 0.75rem;
+  }
+
+  &__contacto {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    font-size: 0.85rem;
+    color: var(--color-text-light, #777);
+
+    @media (max-width: 576px) {
+      align-items: center;
+    }
+  }
+}

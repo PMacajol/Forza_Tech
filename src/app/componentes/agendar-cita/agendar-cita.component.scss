@@ -1,0 +1,155 @@
+.page-header {
+  background: linear-gradient(135deg, #8e44ad, #7d3c98);
+  color: #fff;
+  padding: 8rem 1.5rem 4rem;
+  text-align: center;
+
+  &__container {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin: 0 0 1rem;
+  }
+
+  p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    line-height: 1.6;
+    margin: 0;
+  }
+}
+
+.form-section {
+  padding: 5rem 1.5rem;
+
+  &__container {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+}
+
+.confirmacion {
+  text-align: center;
+  padding: 3rem 2rem;
+  background: var(--color-surface, #fff);
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+
+  &__icon {
+    font-size: 4rem;
+    margin-bottom: 1.25rem;
+  }
+
+  h2 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--color-primary, #2c3e50);
+    margin: 0 0 1.5rem;
+  }
+
+  &__detalles {
+    background: var(--color-background-alt, #f8f9fa);
+    padding: 1.5rem;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+    text-align: left;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+
+    p {
+      margin: 0 0 0.5rem;
+      font-size: 1rem;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  &__mensaje {
+    font-size: 1rem;
+    color: var(--color-text, #555);
+    margin: 0 0 2rem;
+  }
+}
+
+.cita-form {
+  background: var(--color-surface, #fff);
+  padding: 2.5rem;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+
+  @media (max-width: 576px) {
+    padding: 1.5rem;
+  }
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+
+  @media (max-width: 576px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.form-group {
+  margin-bottom: 1.25rem;
+}
+
+.form-label {
+  display: block;
+  font-weight: 500;
+  color: var(--color-primary, #2c3e50);
+  margin-bottom: 0.5rem;
+  font-size: 0.925rem;
+}
+
+.form-control {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  border: 2px solid var(--color-border, #e0e0e0);
+  border-radius: 8px;
+  background: var(--color-surface, #fff);
+  color: var(--color-text, #333);
+  font-family: inherit;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  box-sizing: border-box;
+
+  &:focus {
+    outline: none;
+    border-color: var(--color-secondary, #3498db);
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.15);
+  }
+
+  &.is-invalid {
+    border-color: #e74c3c;
+
+    &:focus {
+      box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.15);
+    }
+  }
+}
+
+textarea.form-control {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.form-error {
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+  color: #e74c3c;
+}
+
+.form-actions {
+  margin-top: 1.5rem;
+  text-align: center;
+}
