@@ -10,7 +10,7 @@
 <section class="doctores">
   <div class="doctores__container">
     <div class="doctores__grid">
-      <app-card *ngFor="let doctor of doctores" variant="elevated">
+      <app-card *ngFor="let doctor of doctores; let i = index" variant="elevated" appScrollReveal [revealDelay]="i * 100">
         <div class="doctor-card">
           <div class="doctor-card__foto">
             <img [src]="doctor.foto" [alt]="doctor.nombre + ' ' + doctor.apellido" />

@@ -5,11 +5,20 @@ import { CitasService } from '../../services/citas.service';
 import { ServiciosService } from '../../services/servicios.service';
 import { Servicio } from '../../interfaces/servicio.interface';
 import { ButtonComponent } from '../shared/button/button.component';
+import { ToastComponent, ToastType } from '../shared/toast/toast.component';
+import { ScrollRevealDirective } from '../../directives/scroll-reveal.directive';
 
 @Component({
   selector: 'app-agendar-cita',
   standalone: true,
-  imports: [ReactiveFormsModule, NgIf, NgFor, ButtonComponent],
+  imports: [
+    ReactiveFormsModule,
+    NgIf,
+    NgFor,
+    ButtonComponent,
+    ToastComponent,
+    ScrollRevealDirective,
+  ],
   templateUrl: './agendar-cita.component.html',
   styleUrl: './agendar-cita.component.scss',
 })
@@ -17,7 +26,9 @@ export class AgendarCitaComponent implements OnInit {
   citaForm: FormGroup;
   enviado = false;
   especialidades: string[] = [];
-  citaConfirmada: { nombre: string; especialidad: string; fecha: string; hora: string } | null = null;
+  toastVisible = false;
+  toastMessage = '';
+  toastType: ToastType = 'success';
 
   constructor(
     private fb: FormBuilder,
@@ -45,28 +56,30 @@ export class AgendarCitaComponent implements OnInit {
     this.enviado = true;
 
     if (this.citaForm.invalid) {
+      this.mostrarToast('Corrige los errores del formulario antes de enviar.', 'error');
       return;
     }
 
     const cita = this.citaForm.value;
     this.citasService.agendarCita(cita).subscribe(() => {
-      this.citaConfirmada = {
-        nombre: cita.nombre,
-        especialidad: cita.especialidad,
-        fecha: cita.fecha,
-        hora: cita.hora,
-      };
+      this.mostrarToast('Cita agendada exitosamente. Te contactaremos pronto.', 'success');
       this.citaForm.reset();
       this.enviado = false;
     });
   }
 
-  get f() {
-    return this.citaForm.controls;
+  private mostrarToast(mensaje: string, tipo: ToastType): void {
+    this.toastMessage = mensaje;
+    this.toastType = tipo;
+    this.toastVisible = true;
+    setTimeout(() => (this.toastVisible = false), 4000);
   }
 
-  reiniciarFormulario(): void {
-    this.citaConfirmada = null;
-    this.enviado = false;
+  cerrarToast(): void {
+    this.toastVisible = false;
+  }
+
+  get f() {
+    return this.citaForm.controls;
   }
 }

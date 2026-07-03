@@ -16,16 +16,16 @@ import {
   group,
   query,
   animate,
-  keyframes,
 } from '@angular/animations';
 import { HeaderComponent } from './componentes/shared/header/header.component';
 import { FooterComponent } from './componentes/shared/footer/footer.component';
 import { LoaderComponent } from './componentes/shared/loader/loader.component';
+import { BackToTopComponent } from './componentes/shared/back-to-top/back-to-top.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, HeaderComponent, FooterComponent, LoaderComponent, NgIf],
+  imports: [RouterOutlet, HeaderComponent, FooterComponent, LoaderComponent, BackToTopComponent, NgIf],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
   animations: [
@@ -42,11 +42,11 @@ import { LoaderComponent } from './componentes/shared/loader/loader.component';
         ], { optional: true }),
         group([
           query(':leave', [
-            animate('0.3s ease', style({ opacity: 0, transform: 'translateY(10px)' })),
+            animate('0.25s ease', style({ opacity: 0, transform: 'translateY(8px)' })),
           ], { optional: true }),
           query(':enter', [
-            style({ opacity: 0, transform: 'translateY(-10px)' }),
-            animate('0.3s ease', style({ opacity: 1, transform: 'translateY(0)' })),
+            style({ opacity: 0, transform: 'translateY(-8px)' }),
+            animate('0.35s ease', style({ opacity: 1, transform: 'translateY(0)' })),
           ], { optional: true }),
         ]),
       ]),

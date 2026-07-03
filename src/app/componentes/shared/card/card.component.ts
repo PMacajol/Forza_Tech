@@ -9,6 +9,7 @@ import { NgClass } from '@angular/common';
   styleUrl: './card.component.scss',
 })
 export class CardComponent {
-  @Input() variant: 'default' | 'elevated' | 'outlined' = 'default';
+  @Input() variant: 'default' | 'elevated' | 'outlined' | 'glass' = 'default';
   @Input() padding = true;
+  @Input() hoverable = true;
 }
