@@ -1,0 +1,11 @@
+<div class="faq">
+  <div class="faq__item" *ngFor="let pregunta of preguntas; let i = index" [ngClass]="{ 'faq__item--open': pregunta.abierta }">
+    <button class="faq__question" (click)="togglePregunta(i)" [attr.aria-expanded]="pregunta.abierta">
+      <span class="faq__question-text">{{ pregunta.pregunta }}</span>
+      <span class="faq__icon">{{ pregunta.abierta ? '−' : '+' }}</span>
+    </button>
+    <div class="faq__answer" [ngClass]="{ 'faq__answer--visible': pregunta.abierta }">
+      <p>{{ pregunta.respuesta }}</p>
+    </div>
+  </div>
+</div>

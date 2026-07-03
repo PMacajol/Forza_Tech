@@ -96,12 +96,21 @@
     }
   }
 
-  &__cta {
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
     margin-left: 1rem;
+  }
 
+  &__cta {
     &-mobile {
       display: none;
     }
+  }
+
+  &__nav-actions {
+    display: none;
   }
 
   @media (max-width: 768px) {
@@ -109,7 +118,7 @@
       display: flex;
     }
 
-    &__cta {
+    &__actions {
       display: none;
     }
 
@@ -143,6 +152,13 @@
 
     &__cta-mobile {
       display: block;
+      width: 100%;
+    }
+
+    &__nav-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
       margin-top: 1.5rem;
       width: 100%;
     }

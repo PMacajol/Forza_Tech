@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { AuthGuard } from './guards/auth.guard';
 
 export const routes: Routes = [
   {
@@ -6,6 +7,7 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./componentes/home/home.component').then((m) => m.HomeComponent),
     title: 'Inicio | Clínica Médica',
+    data: { animation: 'HomePage' },
   },
   {
     path: 'sobre-nosotros',
@@ -14,6 +16,7 @@ export const routes: Routes = [
         (m) => m.SobreNosotrosComponent
       ),
     title: 'Sobre Nosotros | Clínica Médica',
+    data: { animation: 'SobreNosotrosPage' },
   },
   {
     path: 'servicios',
@@ -22,6 +25,7 @@ export const routes: Routes = [
         (m) => m.ServiciosComponent
       ),
     title: 'Servicios | Clínica Médica',
+    data: { animation: 'ServiciosPage' },
   },
   {
     path: 'doctores',
@@ -30,6 +34,7 @@ export const routes: Routes = [
         (m) => m.DoctoresComponent
       ),
     title: 'Doctores | Clínica Médica',
+    data: { animation: 'DoctoresPage' },
   },
   {
     path: 'agendar-cita',
@@ -38,6 +43,7 @@ export const routes: Routes = [
         (m) => m.AgendarCitaComponent
       ),
     title: 'Agendar Cita | Clínica Médica',
+    data: { animation: 'AgendarCitaPage' },
   },
   {
     path: 'contacto',
@@ -46,9 +52,19 @@ export const routes: Routes = [
         (m) => m.ContactoComponent
       ),
     title: 'Contacto | Clínica Médica',
+    data: { animation: 'ContactoPage' },
+  },
+  {
+    path: 'no-encontrado',
+    loadComponent: () =>
+      import('./componentes/no-encontrado/no-encontrado.component').then(
+        (m) => m.NoEncontradoComponent
+      ),
+    title: 'Página no encontrada | Clínica Médica',
+    data: { animation: 'NoEncontradoPage' },
   },
   {
     path: '**',
-    redirectTo: '',
+    redirectTo: 'no-encontrado',
   },
 ];

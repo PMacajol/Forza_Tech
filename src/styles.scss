@@ -8,6 +8,25 @@
   --color-surface: #ffffff;
   --color-background-alt: #f8f9fa;
   --color-border: #e0e0e0;
+  --color-hero-bg: linear-gradient(135deg, #1a252f 0%, #2c3e50 50%, #34495e 100%);
+  --color-text-on-primary: #ffffff;
+  color-scheme: light;
+}
+
+body.dark-mode {
+  --color-primary: #5dade2;
+  --color-primary-dark: #3498db;
+  --color-secondary: #bb8fce;
+  --color-secondary-dark: #a569bd;
+  --color-text: #e0e0e0;
+  --color-text-light: #999999;
+  --color-surface: #1e1e1e;
+  --color-background-alt: #2d2d2d;
+  --color-border: #444444;
+  --color-hero-bg: linear-gradient(135deg, #0d0d0d 0%, #1a1a2e 50%, #16213e 100%);
+  --color-text-on-primary: #ffffff;
+  color-scheme: dark;
+  background: #121212;
 }
 
 *, *::before, *::after {
@@ -27,6 +46,7 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background 0.3s ease, color 0.3s ease;
 }
 
 img {
