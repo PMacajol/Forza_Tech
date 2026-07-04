@@ -1,8 +1,14 @@
 <!-- Hero Section -->
 <section class="hero">
-  <div class="hero__overlay"></div>
-  <div class="hero__content">
-    <h1 class="hero__title">Tu salud, nuestra prioridad</h1>
+  <div class="hero__bg">
+    <div class="hero__gradient"></div>
+    <div class="hero__particle hero__particle--1"></div>
+    <div class="hero__particle hero__particle--2"></div>
+    <div class="hero__particle hero__particle--3"></div>
+  </div>
+  <div class="hero__content" appScrollReveal>
+    <span class="hero__badge">Atención médica de excelencia</span>
+    <h1 class="hero__title">Tu salud, <span class="hero__highlight">nuestra prioridad</span></h1>
     <p class="hero__subtitle">
       Atención médica de calidad con profesionales comprometidos en brindarte el mejor cuidado para ti y tu familia.
     </p>
@@ -17,11 +23,15 @@
   </div>
 </section>
 
+<!-- Stats Section -->
+<app-stats />
+
 <!-- Welcome Section -->
-<section class="welcome">
+<section class="welcome" appScrollReveal>
   <div class="welcome__container">
     <div class="welcome__text">
-      <h2 class="welcome__title">Bienvenidos a Clínica Médica</h2>
+      <span class="welcome__tag">Sobre nosotros</span>
+      <h2 class="welcome__title">Bienvenidos a <span class="text-gradient">Clínica Médica</span></h2>
       <p class="welcome__description">
         Desde 2005, hemos brindado atención médica integral a la comunidad. Contamos con un equipo de profesionales altamente calificados y tecnología de punta para garantizar el mejor diagnóstico y tratamiento.
       </p>
@@ -33,22 +43,27 @@
       </a>
     </div>
     <div class="welcome__image">
-      <img src="https://placehold.co/600x400/2c3e50/white?text=Clínica+Médica" alt="Clínica Médica" />
+      <div class="welcome__image-wrapper">
+        <div class="welcome__image-glow"></div>
+        <img src="https://placehold.co/600x400/2c3e50/white?text=Clínica+Médica" alt="Clínica Médica" />
+      </div>
     </div>
   </div>
 </section>
 
 <!-- Especialidades Section -->
-<section class="especialidades">
+<section class="especialidades" appScrollReveal>
   <div class="especialidades__container">
     <div class="section-header">
-      <h2>Especialidades Destacadas</h2>
+      <h2>Especialidades <span class="text-gradient">Destacadas</span></h2>
       <p>Ofrecemos una amplia gama de especialidades médicas para cubrir todas tus necesidades de salud.</p>
     </div>
     <div class="especialidades__grid">
-      <app-card *ngFor="let servicio of serviciosDestacados" variant="elevated">
-        <div class="especialidad-card">
-          <span class="especialidad-card__icon">{{ servicio.icono }}</span>
+      <app-card *ngFor="let servicio of serviciosDestacados; let i = index" variant="elevated">
+        <div class="especialidad-card" appScrollReveal [revealDelay]="i * 100">
+          <div class="especialidad-card__icon-wrapper">
+            <span class="especialidad-card__icon">{{ servicio.icono }}</span>
+          </div>
           <h3 class="especialidad-card__title">{{ servicio.nombre }}</h3>
           <p class="especialidad-card__desc">{{ servicio.descripcion }}</p>
         </div>
@@ -62,8 +77,30 @@
   </div>
 </section>
 
+<!-- Testimonios Section -->
+<section class="testimonios-section" appScrollReveal>
+  <div class="testimonios-section__container">
+    <div class="section-header">
+      <h2>Lo que dicen <span class="text-gradient">nuestros pacientes</span></h2>
+      <p>La satisfacción de nuestros pacientes es nuestro mejor aval.</p>
+    </div>
+    <app-testimonios />
+  </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="faq-section" appScrollReveal>
+  <div class="faq-section__container">
+    <div class="section-header">
+      <h2>Preguntas <span class="text-gradient">Frecuentes</span></h2>
+      <p>Resolvemos tus dudas sobre nuestros servicios y procesos.</p>
+    </div>
+    <app-faq />
+  </div>
+</section>
+
 <!-- CTA Section -->
-<section class="cta-section">
+<section class="cta-section" appScrollReveal>
   <div class="cta-section__container">
     <h2>¿Listo para agendar tu cita?</h2>
     <p>No esperes más. Tu salud es lo más importante. Contáctanos hoy y agenda una consulta con nuestros especialistas.</p>

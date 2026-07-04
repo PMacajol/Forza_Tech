@@ -5,11 +5,24 @@ import { ServiciosService } from '../../services/servicios.service';
 import { Servicio } from '../../interfaces/servicio.interface';
 import { ButtonComponent } from '../shared/button/button.component';
 import { CardComponent } from '../shared/card/card.component';
+import { FaqComponent } from '../shared/faq/faq.component';
+import { TestimoniosComponent } from '../shared/testimonios/testimonios.component';
+import { StatsComponent } from '../shared/stats/stats.component';
+import { ScrollRevealDirective } from '../../directives/scroll-reveal.directive';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [RouterLink, NgFor, ButtonComponent, CardComponent],
+  imports: [
+    RouterLink,
+    NgFor,
+    ButtonComponent,
+    CardComponent,
+    FaqComponent,
+    TestimoniosComponent,
+    StatsComponent,
+    ScrollRevealDirective,
+  ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
 })

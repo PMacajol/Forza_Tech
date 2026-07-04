@@ -1,0 +1,3 @@
+<button class="dark-toggle" (click)="darkModeService.toggle()" [attr.aria-label]="(darkModeService.darkMode() ? 'Activar' : 'Desactivar') + ' modo oscuro'">
+  <span class="dark-toggle__icon">{{ darkModeService.darkMode() ? '☀️' : '🌙' }}</span>
+</button>

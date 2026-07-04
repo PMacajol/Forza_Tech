@@ -1,0 +1,13 @@
+<section class="stats" appScrollReveal>
+  <div class="stats__container">
+    <div class="stats__grid">
+      <div class="stats__item" *ngFor="let stat of stats; let i = index">
+        <span class="stats__icon">{{ stat.icono }}</span>
+        <span class="stats__valor">
+          {{ valoresMostrados[i] }}<span class="stats__sufijo">{{ stat.sufijo }}</span>
+        </span>
+        <span class="stats__label">{{ stat.label }}</span>
+      </div>
+    </div>
+  </div>
+</section>

@@ -10,7 +10,7 @@
 <section class="servicios">
   <div class="servicios__container">
     <div class="servicios__grid">
-      <app-card *ngFor="let servicio of servicios" variant="elevated">
+      <app-card *ngFor="let servicio of servicios; let i = index" variant="elevated" appScrollReveal [revealDelay]="i * 80">
         <div class="servicio-card">
           <div class="servicio-card__icon-wrapper">
             <span class="servicio-card__icon">{{ servicio.icono }}</span>

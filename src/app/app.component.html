@@ -1,5 +1,7 @@
 <app-header />
-<main class="main-content">
-  <router-outlet />
+<app-loader *ngIf="cargando" />
+<main class="main-content" [@routeAnimations]="prepareRoute(outlet)">
+  <router-outlet #outlet="outlet" />
 </main>
+<app-back-to-top />
 <app-footer />

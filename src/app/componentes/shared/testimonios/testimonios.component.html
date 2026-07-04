@@ -1,0 +1,31 @@
+<div class="testimonios">
+  <div class="testimonios__card">
+    <div class="testimonios__estrellas">
+      <span *ngFor="let estrella of getEstrellas(testimonioActual.calificacion)" class="testimonios__star">{{ estrella }}</span>
+    </div>
+    <p class="testimonios__texto">"{{ testimonioActual.texto }}"</p>
+    <div class="testimonios__autor">
+      <div class="testimonios__avatar">
+        {{ testimonioActual.nombre.charAt(0) }}
+      </div>
+      <div>
+        <p class="testimonios__nombre">{{ testimonioActual.nombre }}</p>
+        <p class="testimonios__fecha">{{ testimonioActual.fecha }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="testimonios__controls">
+    <button class="testimonios__btn" (click)="anterior()" aria-label="Anterior testimonio">‹</button>
+    <div class="testimonios__dots">
+      <button
+        *ngFor="let t of testimonios; let i = index"
+        class="testimonios__dot"
+        [ngClass]="{ 'testimonios__dot--active': i === indiceActual }"
+        (click)="irAl(i)"
+        [attr.aria-label]="'Ir al testimonio ' + (i + 1)"
+      ></button>
+    </div>
+    <button class="testimonios__btn" (click)="siguiente()" aria-label="Siguiente testimonio">›</button>
+  </div>
+</div>

@@ -29,15 +29,21 @@
           <a class="header__menu-link" routerLink="/contacto" routerLinkActive="active" (click)="cerrarMenu()">Contacto</a>
         </li>
       </ul>
-      <a routerLink="/agendar-cita" class="header__cta-mobile" (click)="cerrarMenu()">
-        <app-button variant="primary" size="sm">Agendar Cita</app-button>
-      </a>
+      <div class="header__nav-actions">
+        <app-dark-mode-toggle />
+        <a routerLink="/agendar-cita" class="header__cta-mobile" (click)="cerrarMenu()">
+          <app-button variant="primary" size="sm">Agendar Cita</app-button>
+        </a>
+      </div>
     </nav>
 
-    <div class="header__cta">
-      <a routerLink="/agendar-cita">
-        <app-button variant="primary" size="sm">Agendar Cita</app-button>
-      </a>
+    <div class="header__actions">
+      <app-dark-mode-toggle />
+      <div class="header__cta">
+        <a routerLink="/agendar-cita">
+          <app-button variant="primary" size="sm">Agendar Cita</app-button>
+        </a>
+      </div>
     </div>
   </div>
 </header>

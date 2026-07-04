@@ -1,0 +1,7 @@
+<div class="toast" [ngClass]="['toast--' + type, { 'toast--visible': visible }]">
+  <span class="toast__icon">
+    {{ type === 'success' ? '✓' : type === 'error' ? '✕' : 'ℹ' }}
+  </span>
+  <span class="toast__message">{{ message }}</span>
+  <button class="toast__close" (click)="close()" aria-label="Cerrar">×</button>
+</div>
